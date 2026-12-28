@@ -1,12 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/(.*)", "destination": "/frontend/dashboard.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/frontend/dashboard.html"
+    }
   ],
   "functions": {
     "api/**/*.py": {
-      "excludeFiles": "{node_modules/**,contracts/**,backend/data/**,**/__pycache__/**}"
+      "excludeFiles": "{node_modules/**,contracts/**,backend/data/**,**/__pycache__/**}",
+      "includeFiles": "backend/**/*.py"
     }
-  }
+  },
+  "installCommand": "echo 'Static dashboard uses no Node dependencies'",
+  "buildCommand": "echo 'Serving the dashboard and Python API'"
 }
