@@ -12,5 +12,8 @@ sys.path.insert(0, str(BACKEND))
 if os.getenv("VERCEL"):
     os.environ.setdefault("GUARDIAN_DB_PATH", "/tmp/guardianai.db")
 
-from main import app  # noqa: E402
-
+# Keep the public dashboard usable without creating a signing identity.
+if os.getenv("VERCEL") and not (os.getenv("AGENT_PRIVATE_KEY") or os.getenv("AGENT_PRIVATE_KEY_FILE")):
+    from dashboard_api import app
+else:
+    from main import app

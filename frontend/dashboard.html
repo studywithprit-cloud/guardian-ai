@@ -867,6 +867,15 @@ async function fetchHealth() {
     const res = await fetch(API+'/health');
     const d   = await res.json();
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (d.mode === 'read-only') {
+      document.getElementById('agent-addr').textContent = 'READ-ONLY SIMULATION';
+      document.querySelectorAll('button[onclick]').forEach(button => {
+        button.disabled = true;
+        button.title = 'Signing and trading are disabled in this public simulation.';
+      });
+      setApiReachable(true);
+      return;
+    }
     document.getElementById('agent-addr').textContent =
       d.agent ? 'AGENT: '+d.agent.slice(0,6)+'…'+d.agent.slice(-4) : 'AGENT: ONLINE';
     setApiReachable(true);
